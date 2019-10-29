@@ -68,4 +68,18 @@ There are a number of monit commands which have been configured in TorQ to easil
 ```
 bash monit.sh <command>
 ```
-- `quit` - 
+The table below shows some of the functions that can be executed via the `monit.sh` shell script. In each case, the argument, "procname" refers to the service name listed in the `monitconfig.cfg` file which can be found in `${TORQHOME}/monit/config/`
+
+|Command|Arguments|Description|
+|--|--|--|
+|`init`|N/A|Initialises the monit daemon and starts web interface on specified port|
+|`start`|all, procname|Starts named services and enables monitoring|
+|`stop`|all, procname|Stops named services and disables monitoring|
+|`restart`|all, procname| Restarts named services|
+|`monitor`|all, procname|Enable monitoring of named services. In the case of named processes, monit will also enable monitoring on all services that this service depends on|
+|`unmonitor`|all, procname|Disable monitoring of named services. In the case of named processes, monit will also disable monitoring on all services that this service depends on|
+|`status`|procname|Prints service status information. If no argument supplied, will print information for all services|
+|`summary`|procname|Print short status summary. If no argument supplied, will print summary of all processes|
+|`report`|up, down, initialising, unmonitored, total|Report services state. Output can be easily parsed by scripts. Without arguments, will print a short overview of the process managed by monit|
+|`reload`|N/A|Reinitialise the monit daemon. The daemon will reread its configuration, close and reopen log files|
+|`quit`|N/A|Kills the monit daemon process|
