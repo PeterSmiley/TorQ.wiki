@@ -1,4 +1,4 @@
-Monitoring TorQ
+Monit for Dummies
 ===============
 
 **Monit** is a small open source utility for monitoring and managing UNIX systems. Monit's ease of use makes it the perfect tool for tracking the status of TorQ processes. 
