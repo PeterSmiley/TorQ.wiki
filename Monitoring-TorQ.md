@@ -54,7 +54,7 @@ If you want to use **monit** to monitor your UNIX system and TorQ processes you 
 1. Install TorQ and the any optional customisations (e.g. the TorQ Finanace Starter Pack)
 2. Navigate to **${TORQHOME}/monit/bin/**
 3. Execute:  
-    * bash monit.sh generate all - to generate all the config, alert and monitrc files 
+    * `bash monit.sh generate all` - to generate all the config, alert and monitrc files 
 
 However, you can also use your own configuration files by either creating a new directory in monit called **config** and moving all the *.cfg files and the **monitrc** file in there or by modifying the last line in the monitrc to point to the folder where the *.cfg files can be found. 
 
@@ -73,13 +73,13 @@ The table below shows some of the functions that can be executed via the `monit.
 |Command|Arguments|Description|
 |--|--|--|
 |`init`|N/A|Initialises the monit daemon and starts web interface on specified port|
-|`start`|all, procname|Starts named services and enables monitoring|
-|`stop`|all, procname|Stops named services and disables monitoring|
-|`restart`|all, procname| Restarts named services|
-|`monitor`|all, procname|Enable monitoring of named services. In the case of named processes, monit will also enable monitoring on all services that this service depends on|
-|`unmonitor`|all, procname|Disable monitoring of named services. In the case of named processes, monit will also disable monitoring on all services that this service depends on|
-|`status`|procname|Prints service status information. If no argument supplied, will print information for all services|
-|`summary`|procname|Print short status summary. If no argument supplied, will print summary of all processes|
-|`report`|up, down, initialising, unmonitored, total|Report services state. Output can be easily parsed by scripts. Without arguments, will print a short overview of the process managed by monit|
+|`start`|[ all \| procname ]|Starts named services and enables monitoring|
+|`stop`|[ all \| procname ]|Stops named services and disables monitoring|
+|`restart`|[ all \| procname ]| Restarts named services|
+|`monitor`|[ all \| procname ]|Enable monitoring of named services. In the case of named processes, monit will also enable monitoring on all services that this service depends on|
+|`unmonitor`|[ all \| procname ]|Disable monitoring of named services. In the case of named processes, monit will also disable monitoring on all services that this service depends on|
+|`status`|[ procname ]|Prints service status information. If no argument supplied, will print information for all services|
+|`summary`|[ procname ]|Print short status summary. If no argument supplied, will print summary of all processes|
+|`report`|[ up \| down \| initialising \| unmonitored \| total ]|Report services state. Output can be easily parsed by scripts. Without arguments, will print a short overview of the process managed by monit|
 |`reload`|N/A|Reinitialise the monit daemon. The daemon will reread its configuration, close and reopen log files|
 |`quit`|N/A|Kills the monit daemon process|
