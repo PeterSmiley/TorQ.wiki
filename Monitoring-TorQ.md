@@ -117,7 +117,7 @@ Monit by default will raise an alert in the following situations:
 These alerts can be configured to me sent via email to a specified recipient using the monit control file in `${TORQHOME}/monit/config/monitrc`. An account must be configured for monit to use to send emails, with the appropriate SMTP server information. Example configuration for an Office 365 account is shown below:
 ```
 set mailserver smtp.office365.com port 587
-	username "[insert email address of sender]" password "[insert password]"
+	username "[INSERT EMAIL ADDRESS OF SENDER]" password "[INSERT PASSWORD]"
 	using tlsv1
 	with timeout 30 seconds
 ```
