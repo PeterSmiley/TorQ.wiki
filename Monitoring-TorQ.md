@@ -83,3 +83,63 @@ The table below shows some of the functions that can be executed via the `monit.
 |`report`|[ up \| down \| initialising \| unmonitored \| total ]|Report services state. Output can be easily parsed by scripts. Without arguments, will print a short overview of the process managed by monit|
 |`reload`|N/A|Reinitialise the monit daemon. The daemon will reread its configuration, close and reopen log files|
 |`quit`|N/A|Kills the monit daemon process|
+
+## Alerting with Monit
+Monit by default will raise an alert in the following situations:
+
+ - A service does not exist (e.g. process is not running)
+ - Cannot read service data (e.g. cannot get filesystem usage)
+ - Execution of a service related script failed (e.g. start failed)
+ - Invalid service type (e.g. if path points to directory instead of file)
+ - Custom test script returned error
+ - Ping test failed
+ - TCP/UDP connection and/or port test failed
+ - Resource usage test failed (e.g. cpu usage too high)
+ - Checksum mismatch or change (e.g. file changed)
+ - File size test failed (e.g. file too large)
+ - Timestamp test failed (e.g. file is older then expected)
+ - Permission test failed (e.g. file mode doesn't match)
+ - An UID test failed (e.g. file owned by different user)
+ - A GID test failed (e.g. file owned by different group)
+ - A process' PID changed out of Monit's control
+ - A process' PPID changed out of Monit control
+ - Too many service recovery attempts failed
+ - A file content test found a match
+ - Filesystem flags changed
+ - A service action was performed by administrator
+ - A network link failed  o A network link capacity changed
+ - A network link saturation failed
+ - A network link upload/download rate failed
+ - Monit was started, stopped or reloaded
+
+### Configuring Alerts
+These alerts can be configured to me sent via email to a specified recipient using the monit control file in `${TORQHOME}/monit/config/monitrc`. An account must be configured for monit to use to send emails, with the appropriate SMTP server information. Example configuration for an Office 365 account is shown below:
+```
+set mailserver smtp.office365.com port 587
+	username "[insert email address of sender]" password "[insert password]"
+	using tlsv1
+	with timeout 30 seconds
+```
+The format of the mail must also be configured in the `monitrc` file. Example config is shown below:
+```
+	set mail-format {
+	from [INSERT EMAIL ADDRESS OF SENDER]
+	subject [$SERVICE] monit alert -- $EVENT at $DATE
+	message: Monit Report:
+ACTION: $ACTION
+SERVICE: $SERVICE
+DATE: $DATE
+HOST: $HOST
+DESCRIPTION: $DESCRIPTION
+
+Powered by Monit
+
+This message has been generated automatically!
+	}
+```
+Once the mail format and the sender have been configured, alert recipients can be specified using:
+```
+set alert [INSERT RECIPIENT EMAIL]
+```
+## Additional Information
+More information on alerts and all other monit services can be found in the [Monit manual](https://mmonit.com/monit/documentation/monit.html)
