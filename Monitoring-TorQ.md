@@ -107,7 +107,8 @@ Monit by default will raise an alert in the following situations:
  - A file content test found a match
  - Filesystem flags changed
  - A service action was performed by administrator
- - A network link failed  o A network link capacity changed
+ - A network link failed
+ - A network link capacity changed
  - A network link saturation failed
  - A network link upload/download rate failed
  - Monit was started, stopped or reloaded
