@@ -142,6 +142,6 @@ Once the mail format and the sender have been configured, alert recipients can b
 ```
 set alert [INSERT RECIPIENT EMAIL]
 ```
-Logs of information, errors, warnings are stored in the self generated log file stored at `${TORQHOME}/monit/logs/monit.log`
 ## Additional Information
+Logs of information, errors, warnings are stored in the self generated log file stored at `${TORQHOME}/monit/logs/monit.log`
 More information on alerts and all other monit services can be found in the [Monit manual](https://mmonit.com/monit/documentation/monit.html)
