@@ -1,2 +1,2 @@
-# Datadog for TorQ# 
+# Datadog for TorQ
 ## Installing TorQ
