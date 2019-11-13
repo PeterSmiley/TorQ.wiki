@@ -63,14 +63,25 @@ Copy and paste the "easy one-step install" line into the terminal. This will ins
     
 After several minutes the Datadog agent installation will be complete.
 
-### Setting up DataDog Checks
+### Setting up DataDog
 To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
 
 Open the datadog directory in TorQ and open the createdatadogyaml.sh file and replace the api_key example with your own API key copied when installing the Datadog Agent. Nothing else should be edited in this file.
+
 Close the file and run it:
 ```bash createdatadogyaml.sh```
+
 Run the createprocessyaml.sh file:
 ```bash createprocessyaml.sh``` 
+
+To start the agent run:
+```sudo service datadog-agent start```
+```sudo systemctl start datadog-agent```
+
+To check the status of the agent:
+```sudo service datadog-agent status```
+
+
 
 
 
