@@ -43,3 +43,24 @@ In the .bashrc file of the home directory add the following line:
 
 You can now access the processes using qcon:
 qcon :(portnumber):(username):(password)
+
+### Sign up for datadog and install the datadog agent
+
+Sign up to datadog at the following website:
+
+[https://www.datadoghq.com](https://www.datadoghq.com/)
+
+ Create your login details and continue.
+
+Supply Datadog with additional information and select "next".
+
+On the next page select “Ubuntu” which will give you installation information for installing the datadog agent.
+    
+
+4.  Open a terminal on ubuntu and if curl is not installed use the line - ```sudo apt install curl```
+    
+
+5.  Copy and paste the easy one-step install line into the terminal on ubuntu. This will install the datadog agent on ubuntu.
+    
+
+6.  After several minutes the datadog agent installation will be complete.
