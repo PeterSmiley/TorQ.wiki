@@ -50,17 +50,14 @@ Sign up to datadog at the following website:
 
 [https://www.datadoghq.com](https://www.datadoghq.com/)
 
- Create your login details and continue.
+Create your login details and select "next".
 
 Supply Datadog with additional information and select "next".
 
-On the next page select “Ubuntu” which will give you installation information for installing the datadog agent.
+Choose your operating system and to get installation information for installing the datadog agent.
     
+For Linux - open a terminal and if curl is not installed use the line - ```sudo apt install curl```
 
-4.  Open a terminal on ubuntu and if curl is not installed use the line - ```sudo apt install curl```
+Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
     
-
-5.  Copy and paste the easy one-step install line into the terminal on ubuntu. This will install the datadog agent on ubuntu.
-    
-
-6.  After several minutes the datadog agent installation will be complete.
+After several minutes the Datadog agent installation will be complete.
