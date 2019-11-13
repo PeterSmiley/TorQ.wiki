@@ -83,7 +83,7 @@ To check the status of the agent:
 
 You must then add a cronjob to run the checks at specified intervals. An example crontab is shown below which must be edited to fit locations on the local server.
 
-```*/5 * * * * echo `date`;. ~/.bashrc; cd **/home/petersmiley/torqdog/deploy/**;source setenv.sh; **~/q/l32/q** ./datadog/datachecks.q```
+```*/5 * * * * echo `date`;. ~/.bashrc; cd _/home/petersmiley/torqdog/deploy/_;source setenv.sh; _~/q/l32/q_ ./datadog/datachecks.q```
 
 
 
