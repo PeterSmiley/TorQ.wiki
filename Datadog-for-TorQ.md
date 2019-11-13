@@ -91,12 +91,5 @@ To add the crontab manual open cron using:
 To add the crontab using command line edit the italics parts of the line to correct directories:
 ```(crontab -l && echo "*/5 * * * * echo \`date\`;. ~/.bashrc; cd _/home/username/torqdog/deploy/_;source setenv.sh; _~/q/l32/q_ ./datadog/datachecks.q") | crontab -```
 
-
-
-
-### Add
-
-
-
-
-
+### Adding a dashboard and monitors
+#### Dashboard
