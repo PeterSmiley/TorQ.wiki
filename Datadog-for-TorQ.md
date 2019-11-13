@@ -96,12 +96,5 @@ To add the crontab using command line edit the italics parts of the line to corr
 #### Hardware Monitors
 Select "Monitors" on the menu panel on the homepage of the Datadog account and select "New Monitor". Select "Metric" from the next page. Use the table to create Metrics for each feature:
 
-/***
-| __Monitor__ | __Metric__ | __Alert Conditions__ |
-|-------------|------------|------------|
-| Cat         | Soccer     | Apple      |
-| Dog         | Basketball | Orange     |
-***/
-
 #### Dashboard
 Select "Dashboards" on the menu panel on the homepage of the Datadog account and further select "New Dashboard" and then enter a name for your dashboard and select "New Screenboard".
