@@ -81,9 +81,16 @@ To start the agent run:
 To check the status of the agent:
 ```sudo service datadog-agent status```
 
-You must then add a cronjob to run the checks at specified intervals. An example crontab is shown below which must be edited to fit locations on the local server.
+You must then add a cronjob to run the checks at specified intervals. An example crontab is shown below where the italics part may need to be edited to correct directories.
 
-```*/5 * * * * echo `date`;. ~/.bashrc; cd _/home/petersmiley/torqdog/deploy/_;source setenv.sh; _~/q/l32/q_ ./datadog/datachecks.q```
+```*/5 * * * * echo `date`;. ~/.bashrc; cd _/home/username/torqdog/deploy/_;source setenv.sh; _~/q/l32/q_ ./datadog/datachecks.q```
+
+To add the crontab manual open cron using:
+```crontab -e``` 
+
+To add the crontab using command line edit the italics parts of the line to correct directories:
+```(crontab -l && echo "*/5 * * * * echo \`date\`;. ~/.bashrc; cd _/home/username/torqdog/deploy/_;source setenv.sh; _~/q/l32/q_ ./datadog/datachecks.q") | crontab -```
+
 
 
 
