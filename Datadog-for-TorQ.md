@@ -1,6 +1,6 @@
 # Datadog Monitoring for TorQ
-##### **Datadog** is a cloud based monitoring service which can provide monitoring of servers, database and processes which makes it ideal for track processes in TorQ.
-### Installation of TorQ
+**Datadog** is a cloud based monitoring service which can provide monitoring of servers, database and processes which makes it ideal for track processes in TorQ.
+## Installation of TorQ
 To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub:
 [https://github.com/AquaQAnalytics/](https://github.com/AquaQAnalytics/)
 
