@@ -1,6 +1,45 @@
-# Datadog for TorQ
-## Installing TorQ
-##### **Datadog** is a 
-Git clone TorQ and TorQ-FSP
-Create a deploy directory and copy TorQ into it:
-``` cp -r ../TorQ/* deploy/```
+# Datadog Monitoring for TorQ
+##### **Datadog** is a cloud based monitoring service which can provide monitoring of servers, database and processes which makes it ideal for track processes in TorQ.
+### Installation of TorQ
+To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub:
+[https://github.com/AquaQAnalytics/](https://github.com/AquaQAnalytics/)
+
+Find the TorQ (and TorQ-Finance-Starter-Pack (TorQ-FSP) if it being used) repository and clone it.
+Make a directory for your TorQ and git clone the repository.
+If you are using TorQ-FSP you will need to git clone it and run the following line:
+``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
+
+In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain you port number:
+```export KDBBASEPORT=6000```
+
+For this to take effect run the following line:
+```source setenv.sh```
+
+To start the stack:
+./torq.sh start all
+
+To get the stack summary:
+./torq.sh summary
+
+To stop the stack:
+./torq.sh stop all
+
+To restart the stack:
+./torq.sh restart all
+
+#### Installing qcon to access processes
+
+The Kx repo can be found at:
+[https://github.com/KxSystems/kdb](https://github.com/KxSystems/kdb)
+
+To download the required package:
+``` alias qcon='rlwrap -r ~/kdb/l32/qcon'```
+
+Make sure qcon is an executable (run the following command in the kdb/l32 directory):
+``` chmod 0755 qcon```
+
+In the .bashrc file of the home directory add the following line:
+``` alias qcon='QHOME=~/q rlwrap -r ~/kdb/l32/qcon'```
+
+You can now access the processes using qcon:
+qcon :<portnumber>:<username>:<password>
