@@ -42,4 +42,4 @@ In the .bashrc file of the home directory add the following line:
 ``` alias qcon='QHOME=~/q rlwrap -r ~/kdb/l32/qcon'```
 
 You can now access the processes using qcon:
-qcon :<portnumber>:<username>:<password>
+qcon :(portnumber):(username):(password)
