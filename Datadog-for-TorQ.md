@@ -25,7 +25,7 @@ To stop the stack:
 ```./torq.sh stop all```
 
 To restart the stack:
-```./torq.sh restart all``
+```./torq.sh restart all```
 
 ### Installing qcon to access processes
 
