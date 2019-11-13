@@ -16,16 +16,16 @@ For this to take effect run the following line:
 ```source setenv.sh```
 
 To start the stack:
-./torq.sh start all
+```./torq.sh start all```
 
 To get the stack summary:
-./torq.sh summary
+```./torq.sh summary```
 
 To stop the stack:
-./torq.sh stop all
+```./torq.sh stop all```
 
 To restart the stack:
-./torq.sh restart all
+```./torq.sh restart all``
 
 ### Installing qcon to access processes
 
@@ -63,3 +63,4 @@ Copy and paste the "easy one-step install" line into the terminal. This will ins
 After several minutes the Datadog agent installation will be complete.
 
 ### Setting up DataDog Checks
+To choose which process will be monitored by datadog you
