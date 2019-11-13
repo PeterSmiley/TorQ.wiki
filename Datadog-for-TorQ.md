@@ -27,7 +27,7 @@ To stop the stack:
 To restart the stack:
 ./torq.sh restart all
 
-#### Installing qcon to access processes
+### Installing qcon to access processes
 
 The Kx repo can be found at:
 [https://github.com/KxSystems/kdb](https://github.com/KxSystems/kdb)
