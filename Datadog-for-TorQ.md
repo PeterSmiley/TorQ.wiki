@@ -94,7 +94,44 @@ To add the crontab using command line edit the italics parts of the line to corr
 ### Adding monitors and a dashboard
 
 #### Hardware Monitors
-Select "Monitors" on the menu panel on the homepage of the Datadog account and select "New Monitor". Select "Metric" from the next page. Use the table to create Metrics for each feature:
+These monitors can be used to check memory, disk space etc.
+
+Select "Monitors" on the menu panel on the homepage of the Datadog account and select "New Monitor". Select "Metric" from the next page.
+Use the table below to create metrics for each feature:
+
+| Monitor  | Metric | Alert Conditions | Threshold| Description |
+| :------- | :---- | :----- | :---: |:----| 
+| Data Disk Space| ```system.disk.in_use``` |below, at least once, 5 minutes | 0.8    |Checks that disk usage does not exceed 80% |
+| Host Uptime| ```system.uptime```  |below, at least once, 5 minutes|300   |Checks that system uptime does not fall below 300 seconds |
+| Swap Available (%)| ```system.swap.pct_free``` |below, at least once, 5 minutes|  0.15  |Alerts users when Swap memory available is below 15% |
+
+Under "Say what's happening" the monitor name can be added and a short description such as those in the table can be added below - as well as @username@server.com for the email address which should be alerted. A tag can be added to group together metrics for dashboard features and "hardware" would be an appropriate tag for these.
+ 
+Under "Notify your team" the email address added to the description should appear, if not add the email address and select "Save".
+
+#### Process Monitors
+
+#### Process check
+A process check can be used to check if a process is up or not.
+| Process| Metric | Alert Conditions | Threshold| Description |
+| :------- | :---- | :----- | :---: |:----| 
+|DISCOVERY| ```system.processes.number{discovery1}```| above, at least once, 1 minutes | 1 | Alerts users when the discovery1 goes down |
+|HDB| ```system.processes.mem.pct{hdb1}```| above, at least once, 1 minutes | 1 | Alerts users when the hdb1 goes down |
+|SORT| ```system.processes.mem.pct{sort1}```| above, at least once, 1 minutes | 1 | Alerts users when the sort1 goes down |
+|TICKPERPLANT| ```system.processes.mem.pct{tickerplant1}```| above, at least once, 1 minutes | 1 |Alerts users when the tickerplant1 goes down |
+|WDB| ```system.processes.mem.pct{wdb1}```| above, at least once, 1 minutes | 1 | Alerts users when the wdb1 goes down |
+
+#### CPU Usage
+Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors.
+
+| Process| Metric | Alert Conditions | Threshold| Description |
+| :------- | :---- | :----- | :---: |:----| 
+|Discovery| ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+#### 
 
 #### Dashboard
 Select "Dashboards" on the menu panel on the homepage of the Datadog account and further select "New Dashboard" and then enter a name for your dashboard and select "New Screenboard".
