@@ -1,5 +1,6 @@
 # Datadog Monitoring for TorQ
-**Datadog** is a cloud based monitoring service which can provide monitoring of servers, database and processes which makes it ideal for track processes in TorQ.
+Datadog is a monitoring service for cloud-scale applications, providing monitoring of servers, databases, tools, and services, through a SaaS-based data analytics platform. This basic manual explains how to set up TorQ and Datadog on a Linux VM system. It will explain how to set up generic Datadog checks as well as more customized TorQ checks.
+
 ## Installation of TorQ
 To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub:
 [https://github.com/AquaQAnalytics/](https://github.com/AquaQAnalytics/)
@@ -58,9 +59,19 @@ Choose your operating system and to get installation information for installing 
     
 For Linux - open a terminal and if curl is not installed use the line - ```sudo apt install curl```
 
-Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
+Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux. (Also take note of the API key as this will be required later)
     
 After several minutes the Datadog agent installation will be complete.
 
 ### Setting up DataDog Checks
-To choose which process will be monitored by datadog you
+To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
+
+Open the datadog directory in TorQ and open the createdatadogyaml.sh file and replace the api_key example with your own API key copied when installing the Datadog Agent. Nothing else should be edited in this file.
+Close the file and run it:
+```bash createdatadogyaml.sh```
+Run the createprocessyaml.sh file:
+```bash createprocessyaml.sh``` 
+
+
+
+
