@@ -61,3 +61,5 @@ For Linux - open a terminal and if curl is not installed use the line - ```sudo 
 Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
     
 After several minutes the Datadog agent installation will be complete.
+
+### Setting up DataDog Checks
