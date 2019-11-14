@@ -113,24 +113,25 @@ Under "Notify your team" the email address added to the description should appea
 
 #### Process check
 A process check can be used to check if a process is up or not.
+
 | Process| Metric | Alert Conditions | Threshold| Description |
 | :------- | :---- | :----- | :---: |:----| 
-|DISCOVERY| ```system.processes.number{discovery1}```| above, at least once, 1 minutes | 1 | Alerts users when the discovery1 goes down |
-|HDB| ```system.processes.mem.pct{hdb1}```| above, at least once, 1 minutes | 1 | Alerts users when the hdb1 goes down |
-|SORT| ```system.processes.mem.pct{sort1}```| above, at least once, 1 minutes | 1 | Alerts users when the sort1 goes down |
-|TICKPERPLANT| ```system.processes.mem.pct{tickerplant1}```| above, at least once, 1 minutes | 1 |Alerts users when the tickerplant1 goes down |
-|WDB| ```system.processes.mem.pct{wdb1}```| above, at least once, 1 minutes | 1 | Alerts users when the wdb1 goes down |
+|discovery1| ```system.processes.number{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|tickerplant1| ```system.processes.number{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|rdb1| ```system.processes.number{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|wdb1| ```system.processes.number{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|hdb1| ```system.processes.number{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
 
 #### CPU Usage
 Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors.
 
 | Process| Metric | Alert Conditions | Threshold| Description |
 | :------- | :---- | :----- | :---: |:----| 
-|Discovery| ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|discovery1 | ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|discovery1| ```system.processes.mem.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|tickerplant1| ```system.processes.mem.pct{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for tickerplant is above 80%|
+|rdb1| ```system.processes.mem.pct{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for RDB is above 80%|
+|wdb1| ```system.processes.mem.pct{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for WDB is above 80%|
+|hdb1| ```system.processes.mem.pct{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for HDB is above 80%|
 #### 
 
 #### Dashboard
