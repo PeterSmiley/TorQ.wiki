@@ -136,7 +136,7 @@ A process check can be used to check if a process is up or not. Suggested tag:pr
 Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors. Suggested tag:cpuusage.
 
 | Process| Metric | Alert Conditions | Threshold| Description |
-| :------- | :---- | :----- | :---: |:----| 
+| :------- | :---- | :----- | :---: |:-----------------| 
 |discovery1| ```system.processes.cpu.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for discovery is above 80%|
 |tickerplant1| ```system.processes.cpu.pct{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for tickerplant is above 80%|
 |rdb1| ```system.processes.cpu.pct{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for RDB is above 80%|
