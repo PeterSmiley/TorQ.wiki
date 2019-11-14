@@ -93,10 +93,22 @@ To add the crontab using command line edit the italics parts of the line to corr
 
 ### Adding monitors and a dashboard
 
-#### Hardware Monitors
-These monitors can be used to check memory, disk space etc.
+#### For all monitors 
+For all the monitors:
 
 Select "Monitors" on the menu panel on the homepage of the Datadog account and select "New Monitor". Select "Metric" from the next page.
+
+Under "Choose the detection method" select "Threshold Alert".
+
+Use the following monitor sections to fill in the "Define a metric section" and "Set alert conditions".
+
+Under "Say what's happening" the monitor name can be added and a short description such as those in the table can be added below - as well as @username@server.com for the email address which should be alerted. A tag can be added to group together metrics for dashboard features and a separate tag should be used for each type of monitor.
+ 
+Under "Notify your team" the email address added to the description should appear, if not add the email address and select "Save".
+
+#### System Monitors
+
+These monitors can be used to check memory, disk space etc. Suggested tag:systemchecks
 Use the table below to create metrics for each feature:
 
 | Monitor  | Metric | Alert Conditions | Threshold| Description |
@@ -105,14 +117,12 @@ Use the table below to create metrics for each feature:
 | Host Uptime| ```system.uptime```  |below, at least once, 5 minutes|300   |Checks that system uptime does not fall below 300 seconds |
 | Swap Available (%)| ```system.swap.pct_free``` |below, at least once, 5 minutes|  0.15  |Alerts users when Swap memory available is below 15% |
 
-Under "Say what's happening" the monitor name can be added and a short description such as those in the table can be added below - as well as @username@server.com for the email address which should be alerted. A tag can be added to group together metrics for dashboard features and "hardware" would be an appropriate tag for these.
- 
-Under "Notify your team" the email address added to the description should appear, if not add the email address and select "Save".
-
 #### Process Monitors
 
 #### Process check
-A process check can be used to check if a process is up or not.
+A process check can be used to check if a process is up or not. Suggested tag:processcheck
+
+![](https://i.paste.pics/776b549ca54c55fc00d152c6cf797a0d.png)
 
 | Process| Metric | Alert Conditions | Threshold| Description |
 | :------- | :---- | :----- | :---: |:----| 
@@ -123,7 +133,18 @@ A process check can be used to check if a process is up or not.
 |hdb1| ```system.processes.number{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for HDB is above 80%|
 
 #### CPU Usage
-Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors.
+Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors. Suggested tag:cpuusage.
+
+| Process| Metric | Alert Conditions | Threshold| Description |
+| :------- | :---- | :----- | :---: |:----| 
+|discovery1| ```system.processes.cpu.pct{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for discovery is above 80%|
+|tickerplant1| ```system.processes.cpu.pct{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for tickerplant is above 80%|
+|rdb1| ```system.processes.cpu.pct{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when the CPU usage for RDB is above 80%|
+|wdb1| ```system.processes.cpu.pct{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when CPU usage for WDB is above 80%|
+|hdb1| ```system.processes.cpu.pct{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when CPU usage for HDB is above 80%|
+
+#### Process System Usage
+Processes can be monitored to make sure they do not exceed a certain threshold of process memory. The information in the following table can be used to create process memory usage monitors. Suggested tag:memoryusage.
 
 | Process| Metric | Alert Conditions | Threshold| Description |
 | :------- | :---- | :----- | :---: |:----| 
@@ -132,7 +153,60 @@ Processes can be monitored to make sure they do not exceed a certain threshold o
 |rdb1| ```system.processes.mem.pct{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for RDB is above 80%|
 |wdb1| ```system.processes.mem.pct{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for WDB is above 80%|
 |hdb1| ```system.processes.mem.pct{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for HDB is above 80%|
-#### 
 
-#### Dashboard
+#### TorQ Specific Checks
+The tdog.q file in code/common/ is loaded into all TorQ processes and runs specific checks on the tickerplant, RDB, WDB and HDB. Suggested tag:torqchecks 
+
+![](https://i.paste.pics/6e8d0cc0fde88c3a87adbb45d7394bba.png)
+
+These can be added using the table below:
+
+| Process| Metric | Alert Conditions | Threshold| Description |
+| :------- | :---- | :----- | :---: |:----| 
+|tickerplant1 | ```process_tickerplant1_check``` | `below`, `at least once`, `5 minutes` | `1` | Checks that the tickerplant receiving updates |
+| rdb1 | ```process_rdb1_check``` | `below`, `at least once`, `5 minutes` | `1` | Checks that the RDB has the correct current date |
+| wdb1 | ```process_wdb1_check``` | `below`, `at least once`, `24 hours` | `1` | Checks that the WDB is writing to disk |
+|hdb1 | ```process_hdb1_check``` | `below`, `at least once` , `5 minutes` | `1` | Checks that the HDB reload is working, the previous day's data has saved down and that there is data is quote and trade tables. |
+
+### Creating a Dashboard
 Select "Dashboards" on the menu panel on the homepage of the Datadog account and further select "New Dashboard" and then enter a name for your dashboard and select "New Screenboard".
+
+#### Monitor Summaries
+A monitor summary can show the status of monitors in one place as shown below:
+![](https://i.paste.pics/4064b8df79e3c088487f8b35445992b5.png)
+
+To create a summary of the TorQ checks on the "Edit Widgets" section of the dashboard select the monitor summary and drag it to the appropriate place on your dashboard.
+Under "Search for monitors to summarize" type ```tag:torqchecks``` or the tag chosen for the TorQ checks. You may change display settings and add a title and select "done".
+This monitor will show the status of your checks in one place.
+
+Other tags can be used for create a system monitor summary and process checks summary.
+
+#### Individual data check alerts
+
+The indiviudal TorQ checks can be set up as shown below:
+![](https://i.paste.pics/e237d6627299e087fd48e9256793fcbd.png)
+
+To create these tiles select "Edit Widgets" in the dashboard and drag the "Query Value" tile onto the dashboard.
+Use the information in the following table to complete the table below:
+
+| Process| Metric | Value | Decimal Places|
+| :------- | :---- | :---: |:----| 
+|tickerplant1 | process_tickerplant1_check | Last | 0 |
+|rdb1 | process_rdb1_check | Last | 0 |
+|hdb1| process_hdb1_check | Last | 0 |
+|wdb1| process_wdb1_check | Last | 0 |
+
+
+The following image shows an example rdb1 check set up:
+![](https://i.paste.pics/906ae5e87b0c91b389be232894297516.png)
+
+To set when the wdb writes data to disk intraday an additional check can be added. Select "Timeseries" and use the image below to fill in the rest of the check:
+![](https://i.paste.pics/38a44518f953a7e58125e23a7a261c58.png)
+
+#### CPU/Process memory consumption of each process (%)
+Graphs can be created to show line graphs showing CPU or Process memory usage of each process. This can be useful to easily see spikes or troughs in usage that might indicate some problems early.
+
+To create these select "Edit Widgets" in the dashboard and drag the "Timeseries" tile onto the dashboard. Add the metric as in the CPU monitor table for the CPU usage and as in the Process memory monitor for the Process monitor usage. Add each process to be displayed and name the tile. An example is shown below:
+![](https://i.paste.pics/ce4b07ea10f13e4485732cda9cec95e1.png)
+
+
