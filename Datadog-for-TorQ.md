@@ -117,10 +117,10 @@ A process check can be used to check if a process is up or not.
 | Process| Metric | Alert Conditions | Threshold| Description |
 | :------- | :---- | :----- | :---: |:----| 
 |discovery1| ```system.processes.number{discovery1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|tickerplant1| ```system.processes.number{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|rdb1| ```system.processes.number{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|wdb1| ```system.processes.number{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
-|hdb1| ```system.processes.number{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for discovery is above 80%|
+|tickerplant1| ```system.processes.number{tickerplant1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for tickerplant is above 80%|
+|rdb1| ```system.processes.number{rdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for RDB is above 80%|
+|wdb1| ```system.processes.number{wdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for WDB is above 80%|
+|hdb1| ```system.processes.number{hdb1}```| above, at least once, 5 minutes | 80 | Alerts users when process memory for HDB is above 80%|
 
 #### CPU Usage
 Processes can be monitored to make sure they do not exceed a certain threshold of CPU usage. The information in the following table can be used to create process CPU usage monitors.
