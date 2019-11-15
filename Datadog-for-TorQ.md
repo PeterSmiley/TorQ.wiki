@@ -76,10 +76,14 @@ Run the createprocessyaml.sh file:
 
 To start the agent run:
 ```sudo service datadog-agent start```
+
+Note: If the service wrapper is not available on your system, use:
 ```sudo systemctl start datadog-agent```
 
 To check the status of the agent:
 ```sudo service datadog-agent status```
+or
+```sudo systemctl status datadog-agent```
 
 You must then add a cronjob to run the checks at specified intervals. An example crontab is shown below where the italics part may need to be edited to correct directories.
 
