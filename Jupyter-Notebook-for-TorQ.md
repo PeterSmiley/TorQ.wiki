@@ -28,7 +28,7 @@
 * Change port number in setenv.sh
 
    - Edit KDBBASEPORT number with appropriate text editor   
-   - In the line `export KDBBASEPORT=1700`, change `1700` to a number between --- and --- 
+   - In the line `export KDBBASEPORT=1700`, change `1700` to a different number 
    - Save edited setenv.sh file   
    Press the escape key, then type in `:x` to save the edited setenv file
 * **Source the setenv file**
