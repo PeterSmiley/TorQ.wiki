@@ -16,7 +16,9 @@
 
    `$ mkdir new_directory`   
    `$ cd new_directory`
-* Git clone links for TorQ and TorQ FSP  from github
+* Git clone links for TorQ and TorQ FSP  from github   
+   `$ git clone https://github.com/AquaQAnalytics/TorQ.git`   
+   `$ git clone https://github.com/AquaQAnalytics/TorQ-Finance-Starter-Pack.git`
 * Create new folder for your TorQ stack
 
    `$ mkdir deploy`   
