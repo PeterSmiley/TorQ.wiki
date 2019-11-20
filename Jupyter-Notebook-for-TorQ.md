@@ -35,7 +35,7 @@
    Press the escape key, then type in `:x` to save the edited setenv file
 * **Source the setenv file**
 
-   `source setenv.sh`
+   `$ source setenv.sh`
 
 ## Install q on Virtual Machine   
    - Download and save appropriate q package from kx downloads from [here.](https://kx.com/connect-with-us/download/)   
