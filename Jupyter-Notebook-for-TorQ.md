@@ -69,7 +69,7 @@
    `$ pip install numpy`   
    `$ pip install pandas`   
    `$ python -m pip install -U matplotlib`   
-   `$ pip install psutils --user`   
+   `$ pip install psutil --user`   
 
 ## User Credentials
 In the deploy folder, open the `credentials.csv` and add in your host, username and password   
