@@ -55,26 +55,6 @@ Set the environment by running the following line in the TorQ home directory:
 
 ```source setenv.sh```
 
-To start the stack:
-
-```./torq.sh start all```
-
-To get the stack summary:
-
-```./torq.sh summary```
-
-To stop the stack:
-
-```./torq.sh stop all```
-
-To restart the stack:
-
-```./torq.sh restart all```
-
-If there are any issues in a process running the following line allows you to enter debug mode:
-
-```./torq.sh debug <processname>```
-
 ### Installing qcon to access processes
 
 The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
@@ -128,22 +108,6 @@ Move to the datadog directory in TorQ and run the createyamlfiles.sh file:
 
 ```bash createyamlfiles.sh```
 
-To restart the agent run:
-
-```sudo service datadog-agent restart```
-
-Note: If the service wrapper is not available on your system, use:
-
-```sudo systemctl restart datadog-agent```
-
-To check the status of the agent:
-
-```sudo service datadog-agent status```
-
-or
-
-```sudo systemctl status datadog-agent```
-
 A crontab must be set up to run the datachecks.q file at regular intervals (default is every five minutes). 
 
 You need to create a crontab on the VM by opening crontab and choosing your editor:
@@ -157,6 +121,50 @@ Then go to the in datadog directory and the createcrontab.sh file in the datadog
 Ensure the crontab is correctly set up by comparing it to the example crontab below:
 
 ``` */5 * * * * cd /home/username/torq/; . /home/username/torq/datadog/runchecks.sh```
+
+### Running Datadog with TorQ
+
+Source environment variables:
+
+```source /etc/environment```
+
+To start the stack in TorQ home directory:
+
+```./torq.sh start all```
+
+To restart the datadog agent with the TorQ stack running:
+
+```sudo service datadog-agent restart```
+
+Note: If the service wrapper is not available on your system, use:
+
+```sudo systemctl restart datadog-agent```
+
+Additionally:
+To check the status of the agent:
+
+```sudo service datadog-agent status```
+
+or
+
+```sudo systemctl status datadog-agent```
+
+
+To get the stack summary:
+
+```./torq.sh summary```
+
+To stop the stack:
+
+```./torq.sh stop all```
+
+To restart the stack:
+
+```./torq.sh restart all```
+
+If there are any issues in a process running the following line allows you to enter debug mode:
+
+```./torq.sh debug <processname>```
 
 ### Adding monitors and a dashboard
 
