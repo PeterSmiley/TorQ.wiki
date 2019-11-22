@@ -77,6 +77,13 @@ Note your host, username and password must be **comma separated**
 i.e host,username,password   
     localhost,admin,admin 
 
+## Running Jupyter Notebooks Manually
+To run Jupyter Notebooks manually, you can run   
+   `$ jupyter notebook`   
+The notebook will automatically choose a free port number or you can run      
+   `$ jupyter notebook --port xxxx`   
+Replace xxxx with a port number of your choice 
+
 ## Troubleshooting
 - When installing Ubuntu in VM, there may be an error with the Intel VT/AMD V virtualisation in BIOS
    Follow instructions [here](https://docs.fedoraproject.org/en-US/Fedora/13/html/Virtualization_Guide/sect-Virtualization-Troubleshooting-Enabling_Intel_VT_and_AMD_V_virtualization_hardware_extensions_in_BIOS.html
