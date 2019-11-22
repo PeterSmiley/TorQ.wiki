@@ -1,52 +1,84 @@
 # Datadog Monitoring for TorQ
 Datadog is a monitoring service for cloud-scale applications, providing monitoring of servers, databases, tools, and services, through a SaaS-based data analytics platform. This basic manual explains how to set up TorQ and Datadog on a Linux VM system. It will explain how to set up generic Datadog checks as well as more customized TorQ checks.
 
-## Installation of TorQ
-To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub:
-[https://github.com/AquaQAnalytics/](https://github.com/AquaQAnalytics/)
+## Prerequisites
 
-Find the TorQ (and TorQ-Finance-Starter-Pack (TorQ-FSP) if it being used) repository and clone it.
-Make a directory for your TorQ and git clone the repository.
+Download virtual machine, download ubuntu [here](https://ubuntu.com/download/desktop) and install ubuntu on virtual machine - instructions  [here.](https://websiteforstudents.com/how-to-install-ubuntu-16-04-17-10-18-04-on-vmware-workstation-guest-machines/)
+
+Install curl : 
+
+```sudo apt install curl```
+
+Download kdb+ [here](https://kx.com/download) and install kdb+ - instructions [here.](https://code.kx.com/v2/learn/install/linux/)
+
+In the .bashrc in your home folder append the following line into the alias section:
+
+```alias q='QHOME=~/q rlwrap -r ~/q/l32/q'```
+
+Install git: 
+
+```sudo apt install git```
+
+
+## Installation of TorQ
+To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub [here.](https://github.com/AquaQAnalytics/)
+
+Find the TorQ (and TorQ-Finance-Starter-Pack (TorQ-FSP) if it being used) repository and copy the clone link.
+
+Make a directory for your TorQ and git clone the repository in the new directory:
+
 ```git clone https://github.com/AquaQAnalytics/TorQ.git ```
+
 If you are using TorQ-FSP you will need to git clone it and run the following line:
+
 ``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
 
-In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your port number (6000 is the default port):
+In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired port number (6000 is the default port):
+
 ```export KDBBASEPORT=4000```
 
-Source the environment by running the following line:
+Set the environment by running the following line in the TorQ home directory:
+
 ```source setenv.sh```
 
 To start the stack:
+
 ```./torq.sh start all```
 
 To get the stack summary:
+
 ```./torq.sh summary```
 
 To stop the stack:
+
 ```./torq.sh stop all```
 
 To restart the stack:
+
 ```./torq.sh restart all```
 
 If there are any issues in a process running the following line allows you to enter debug mode:
+
 ```./torq.sh debug <processname>```
 
 ### Installing qcon to access processes
 
-The Kx repo can be found at:
-[https://github.com/KxSystems/kdb](https://github.com/KxSystems/kdb)
+The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
 
 To download the required package:
+
 ``` alias qcon='rlwrap -r ~/kdb/l32/qcon'```
 
 Make sure qcon is an executable (run the following command in the kdb/l32 directory):
+
 ``` chmod 0755 qcon```
 
 In the .bashrc file of the home directory add the following line:
+
 ``` alias qcon='QHOME=~/q rlwrap -r ~/kdb/l32/qcon'```
 
 You can now access the processes using qcon:
+
 qcon :\<portnumber\>:\<username\>:\<password\>
 
 ### Sign up for datadog and install the datadog agent
@@ -72,31 +104,36 @@ After several minutes the Datadog agent installation will be complete.
 To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
 
 Open the datadog directory in TorQ and run the createdatadogyaml.sh file:
+
 ```bash createdatadogyaml.sh```
 
 Run the createprocessyaml.sh file:
+
 ```bash createprocessyaml.sh``` 
 
 To start the agent run:
+
 ```sudo service datadog-agent start```
 
 Note: If the service wrapper is not available on your system, use:
+
 ```sudo systemctl start datadog-agent```
 
 To check the status of the agent:
+
 ```sudo service datadog-agent status```
+
 or
+
 ```sudo systemctl status datadog-agent```
 
-You must then add a cronjob to run the checks at specified intervals. An example crontab is shown below where the uppercase part may need to be edited to correct directories (be aware of where q is installed also).
+A crontab must be set up to run the datachecks.q file at regular intervals (default is every five minutes). The createcrontab.sh file in the datadog folder can be run to create the crontab:
 
-To add the crontab manually open crontab using:
-```crontab -e``` 
+```bash createcrontab.sh```
 
-```*/5 * * * * echo `date`;. ~/.bashrc; cd /home/USERNAME/TORQDOG/TORQ/;source setenv.sh; ~/q/l32/q ./datadog/datachecks.q```
+Ensure the crontab is correctly set up by comparing it to the example crontab below:
 
-To add the crontab using command line edit the UPPERCASE parts of the line to correct directories:
-```(crontab -l && echo "*/5 * * * * echo \`date\`;. ~/.bashrc; cd /home/USERNAME/TORQDOG/TORQ/;source setenv.sh; ~/q/l32/q ./datadog/datachecks.q") | crontab -```
+``` */5 * * * * cd /home/username/torq/; . /home/username/torq/datadog/runchecks.sh```
 
 ### Adding monitors and a dashboard
 
@@ -180,6 +217,7 @@ Select "Dashboards" on the menu panel on the homepage of the Datadog account and
 
 #### Monitor Summaries
 A monitor summary can show the status of monitors in one place as shown below:
+
 ![](https://i.paste.pics/4064b8df79e3c088487f8b35445992b5.png)
 
 To create a summary of the TorQ checks on the "Edit Widgets" section of the dashboard select the monitor summary and drag it to the appropriate place on your dashboard.
