@@ -15,6 +15,20 @@ Install git:
 
 ```sudo apt install git```
 
+Install rlwrap:
+
+```sudo apt install rlwrap```
+
+Install netstat:
+```sudo apt install net-tools```
+
+In .profile file add the following line:
+
+```export PATH=$PATH:"~/q/l32/q"```
+
+In /etc/environment add the append the following to the end of the PATH (changing USERNAME to host username):
+
+```:/home/USERNAME/q/l32/```
 
 ## Installation of TorQ
 To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub [here.](https://github.com/AquaQAnalytics/)
@@ -25,7 +39,11 @@ Make a directory for your TorQ and git clone the repository in the new directory
 
 ```git clone https://github.com/AquaQAnalytics/TorQ.git ```
 
-If you are using TorQ-FSP you will need to git clone it and run the following line:
+If you are using TorQ-FSP you will need to git clone it:
+
+```git clone https://github.com/AquaQAnalytics/TorQ-Finance-Starter-Pack.git```
+
+Then run the following line:
 
 ``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
 
@@ -61,9 +79,13 @@ If there are any issues in a process running the following line allows you to en
 
 The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
 
+Clone the repo in your home directory:
+
+```git clone https://github.com/KxSystems/kdb.git```
+
 To download the required package:
 
-``` alias qcon='rlwrap -r ~/kdb/l32/qcon'```
+```alias qcon='rlwrap -r ~/kdb/l32/qcon'```
 
 Make sure qcon is an executable (run the following command in the kdb/l32 directory):
 
@@ -73,24 +95,22 @@ In the .bashrc file of the home directory add the following line:
 
 ``` alias qcon='QHOME=~/q rlwrap -r ~/kdb/l32/qcon'```
 
+Then source the .bashrc:
+```source .bashrc```
+
 You can now access the processes using qcon:
 
 qcon :\<portnumber\>:\<username\>:\<password\>
 
 ### Sign up for datadog and install the datadog agent
 
-Sign up to datadog at the following website:
-
-[https://www.datadoghq.com](https://www.datadoghq.com/)
+Sign up to datadog [here.](https://www.datadoghq.com/)
 
 Create your login details and select "next".
 
 Supply Datadog with additional information, if necessary, and select "next".
 
 Choose your operating system to get installation information for the datadog agent.
-    
-For Linux - open a terminal and if curl is not installed run the following line :
- ```sudo apt install curl```
 
 Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
     
@@ -99,21 +119,22 @@ After several minutes the Datadog agent installation will be complete.
 ### Setting up DataDog
 To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
 
-Open the datadog directory in TorQ and run the createdatadogyaml.sh file:
+Go to the TorQ home directory and run:
 
-```bash createdatadogyaml.sh```
+```source setenv.sh```
 
-Run the createprocessyaml.sh file:
 
-```bash createprocessyaml.sh``` 
+Move to the datadog directory in TorQ and run the createyamlfiles.sh file:
 
-To start the agent run:
+```bash createyamlfiles.sh```
 
-```sudo service datadog-agent start```
+To restart the agent run:
+
+```sudo service datadog-agent restart```
 
 Note: If the service wrapper is not available on your system, use:
 
-```sudo systemctl start datadog-agent```
+```sudo systemctl restart datadog-agent```
 
 To check the status of the agent:
 
@@ -123,7 +144,13 @@ or
 
 ```sudo systemctl status datadog-agent```
 
-A crontab must be set up to run the datachecks.q file at regular intervals (default is every five minutes). The createcrontab.sh file in the datadog folder can be run to create the crontab:
+A crontab must be set up to run the datachecks.q file at regular intervals (default is every five minutes). 
+
+You need to create a crontab on the VM by opening crontab and choosing your editor:
+
+```crontab -e```
+
+Then go to the in datadog directory and the createcrontab.sh file in the datadog folder can be run to create the crontab:
 
 ```bash createcrontab.sh```
 
