@@ -11,10 +11,6 @@ Install curl :
 
 Download kdb+ [here](https://kx.com/download) and install kdb+ - instructions [here.](https://code.kx.com/v2/learn/install/linux/)
 
-In the .bashrc in your home folder append the following line into the alias section:
-
-```alias q='QHOME=~/q rlwrap -r ~/q/l32/q'```
-
 Install git: 
 
 ```sudo apt install git```
