@@ -84,6 +84,18 @@ The notebook will automatically choose a free port number or you can run
    `$ jupyter notebook --port xxxx`   
 Replace xxxx with a port number of your choice 
 
+## Setting up a cronjob to e-mail Checks
+Open crontab with   
+   `$crontab -e`   
+Add the lines   
+   ` SHELL = /bin/bash`
+
+ `*/30 * * * * cd /path/to/jnbcronjob.sh; /bin/bash /path/to/jnbcronjob.sh`   
+   This will send an e-mail containing HTML version of the notebook checks every 30 mins.   
+   for more information on how to set up crontabs, check out: [This link.](https://crontab.guru/)
+
+
+
 ## Troubleshooting
 - When installing Ubuntu in VM, there may be an error with the Intel VT/AMD V virtualisation in BIOS
    Follow instructions [here](https://docs.fedoraproject.org/en-US/Fedora/13/html/Virtualization_Guide/sect-Virtualization-Troubleshooting-Enabling_Intel_VT_and_AMD_V_virtualization_hardware_extensions_in_BIOS.html
