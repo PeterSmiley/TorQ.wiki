@@ -94,7 +94,13 @@ Add the lines
    This will send an e-mail containing HTML version of the notebook checks every 30 mins.   
    for more information on how to set up crontabs, check out: [This link.](https://crontab.guru/)
 
+## Adding more Jupyter Notebook checks for your processes   
+   To add additional checks in the notebook for processes other than tickerplant1, rdb1 and hdb1, copy the appropriate code and change the names of the processes   
+   For example:   Adding an additional rdb check   
+   - Reveal the hidden code with the button at the top of the notebook   
+   - Under `RDB Results` heading, copy the code in the cell and paste to a new cell   
 
+   - Change `rdb1` in the yellow boxes to your process name and run the cell (SHIFT+ENTER) 
 
 ## Troubleshooting
 - When installing Ubuntu in VM, there may be an error with the Intel VT/AMD V virtualisation in BIOS
