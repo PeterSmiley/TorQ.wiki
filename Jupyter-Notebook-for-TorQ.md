@@ -99,7 +99,7 @@ Add the lines
    For example:   Adding an additional rdb check   
    - Reveal the hidden code with the button at the top of the notebook   
    - Under `RDB Results` heading, copy the code in the cell and paste to a new cell   
-
+![Change for user Processes](https://i.paste.pics/95c50f06ffb9431ab96876b3c7df5fcf.png)
    - Change `rdb1` in the yellow boxes to your process name and run the cell (SHIFT+ENTER) 
 
 ## Troubleshooting
