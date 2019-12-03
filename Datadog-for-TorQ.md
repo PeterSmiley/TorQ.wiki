@@ -29,32 +29,6 @@ In .profile file add the following line:
 In /etc/environment add the append the following to the end of the PATH (changing USERNAME to host username):
 
 ```:/home/USERNAME/q/l32/```
-
-## Installation of TorQ
-To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub [here.](https://github.com/AquaQAnalytics/)
-
-Find the TorQ (and TorQ-Finance-Starter-Pack (TorQ-FSP) if it being used) repository and copy the clone link.
-
-Make a directory for your TorQ and git clone the repository in the new directory:
-
-```git clone https://github.com/AquaQAnalytics/TorQ.git ```
-
-If you are using TorQ-FSP you will need to git clone it:
-
-```git clone https://github.com/AquaQAnalytics/TorQ-Finance-Starter-Pack.git```
-
-Then run the following line:
-
-``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
-
-In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired port number (6000 is the default port):
-
-```export KDBBASEPORT=4000```
-
-Set the environment by running the following line in the TorQ home directory:
-
-```source setenv.sh```
-
 ### Installing qcon to access processes
 
 The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
@@ -81,6 +55,31 @@ Then source the .bashrc:
 You can now access the processes using qcon:
 
 qcon :\<portnumber\>:\<username\>:\<password\>
+
+## Installation of TorQ
+To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub [here.](https://github.com/AquaQAnalytics/)
+
+Find the TorQ (and TorQ-Finance-Starter-Pack (TorQ-FSP) if it being used) repository and copy the clone link.
+
+Make a directory for your TorQ and git clone the repository in the new directory:
+
+```git clone https://github.com/AquaQAnalytics/TorQ.git ```
+
+If you are using TorQ-FSP you will need to git clone it:
+
+```git clone https://github.com/AquaQAnalytics/TorQ-Finance-Starter-Pack.git```
+
+Then run the following line:
+
+``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
+
+In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired port number (6000 is the default port):
+
+```export KDBBASEPORT=4000```
+
+Set the environment by running the following line in the TorQ home directory:
+
+```source setenv.sh```
 
 ### Sign up for datadog and install the datadog agent
 
