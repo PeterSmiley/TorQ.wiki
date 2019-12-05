@@ -54,25 +54,34 @@ If you want to use **monit** to monitor your UNIX system and TorQ processes you 
 1. Install TorQ and the any optional customisations (e.g. the TorQ Finanace Starter Pack)
 2. Navigate to **${TORQHOME}/monit/bin/**
 3. Execute:  
-    * `bash monit.sh generate all` - to generate all the config, alert and monitrc files 
+    * `. monit.sh generate all` - to generate all the config, alert and monitrc files 
 
 However, you can also use your own configuration files by either creating a new directory in monit called **config** and moving all the *.cfg files and the **monitrc** file in there or by modifying the last line in the monitrc to point to the folder where the *.cfg files can be found. 
 
 Once all config files have been generated, you can start the monit daemon by running the following command:
 ```
-bash monit.sh init
+. monit.sh init
 ```
 
 ## Useful Monit Commands
 There are a number of monit commands which have been configured in TorQ to easily track and monitor processes. Each command is executed using the following syntax:
 ```
-bash monit.sh <command>
+. monit.sh <COMMAND>
 ```
 The table below shows some of the functions that can be executed via the `monit.sh` shell script. In each case, the argument, "procname" refers to the service name listed in the `monitconfig.cfg` file which can be found in `${TORQHOME}/monit/config/`
 
 |Command|Arguments|Description|
 |--|--|--|
 |`init`|N/A|Initialises the monit daemon and starts web interface on specified port|
+|`run`|See below|Allows monit commands to be run through one function|
+|`quit`|N/A|Kills the monit daemon process|
+
+The following commands show the functions that can be run using the `run` command. Syntax for use of these function is:
+```
+. monit.sh run <COMMAND> 
+```
+|Command|Arguments|Description|
+|--|--|--|
 |`start`|[ all \| procname ]|Starts named services and enables monitoring|
 |`stop`|[ all \| procname ]|Stops named services and disables monitoring|
 |`restart`|[ all \| procname ]| Restarts named services|
@@ -82,7 +91,6 @@ The table below shows some of the functions that can be executed via the `monit.
 |`summary`|[ procname ]|Print short status summary. If no argument supplied, will print summary of all processes|
 |`report`|[ up \| down \| initialising \| unmonitored \| total ]|Report services state. Output can be easily parsed by scripts. Without arguments, will print a short overview of the process managed by monit|
 |`reload`|N/A|Reinitialise the monit daemon. The daemon will reread its configuration, close and reopen log files|
-|`quit`|N/A|Kills the monit daemon process|
 
 ## Alerting with Monit
 Monit by default will raise an alert in the following situations:
