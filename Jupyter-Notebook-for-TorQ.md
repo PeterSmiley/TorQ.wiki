@@ -25,8 +25,8 @@
    `$ cd deploy`
 * Within Deploy folder - copy TorQ pack into deploy, then copy everything not already in TorQ from Finance Starter Pack
 
-   `$ cp -r ../TorQ/* .`   
-   `$ cp -r ../TorQ-Finance-Starter-Pack/*      ./`
+   `$ cp -r ../TorQ/* ./`   
+   `$ cp -r ../TorQ-Finance-Starter-Pack/* ./`
 * Change port number in setenv.sh
 
    - Edit KDBBASEPORT number with appropriate text editor   
@@ -45,10 +45,10 @@
    - Copy q into home from downloads   
    `$cp - r q /home/$USER`   
    - Check linux version (can do this anywhere within linux terminal)   
-   `$USER -m` (this gives options depending on results)   
+   `$uname -m` (this gives options depending on results)   
    - In home directory, get appropriate library for the download    
    I.e for 32-bit download, get the 32-bit library
-    `$ sudo apt-get install lib6-i386`   
+    `$ sudo apt-get install libc6-i386`   
    - Check if kdb+ runs within the home directory   
    `$ q/l32/q`   
    This should show [screenshot]   
@@ -63,16 +63,16 @@
    `$ source .bashrc`   
    May show ```bash:need:not found / bash:alias:to:not found/bash:alias:enable:not found```, but you should be able to type q anywhere in the linux terminal and a q session will open up 
 
+## Install Python-PIP   
+   `$ sudo apt install python-pip`
 
 ## Install modules for Jupyter Notebook   
-   `$ pip install qpython`   
-   `$ pip install numpy`   
-   `$ pip install pandas`   
+   `$ pip install qpython numpy pandas`     
    `$ python -m pip install -U matplotlib`   
    `$ pip install psutil --user`   
 
 ## User Credentials
-In the deploy folder, open the `credentials.csv` and add in your host, username and password   
+Within the deploy folder, change into the `jupyternb` directory and open the `credentials.csv` and add in your host, username and password   
 Note your host, username and password must be **comma separated**   
 i.e host,username,password   
     localhost,admin,admin 
@@ -84,15 +84,11 @@ The notebook will automatically choose a free port number or you can run
    `$ jupyter notebook --port xxxx`   
 Replace xxxx with a port number of your choice 
 
-## Setting up a cronjob to e-mail Checks
-Open crontab with   
-   `$crontab -e`   
-Add the lines   
-   ` SHELL = /bin/bash`
-
- `*/30 * * * * cd /path/to/jnbcronjob.sh; /bin/bash /path/to/jnbcronjob.sh`   
-   This will send an e-mail containing HTML version of the notebook checks every 30 mins.   
-   for more information on how to set up crontabs, check out: [This link.](https://crontab.guru/)
+## Setting up a cronjob to e-mail Checks   
+   Bash the jupyterrun.sh script to create a bash script for converting the notebook to HTML and then sending it as an e-mail.   
+   This will send an e-mail containing HTML version of the notebook checks every 5 mins.   
+   for more information on how to set up crontabs, check out: [This link.](https://crontab.guru/)   
+   A `no crontab for test1` output may show, in this case type `$ crontab -e` and select an editor. The cronjob should appear when the editor opens. Save and exit the file.
 
 ## Adding more Jupyter Notebook checks for your processes   
    To add additional checks in the notebook for processes other than tickerplant1, rdb1 and hdb1, copy the appropriate code and change the names of the processes   
