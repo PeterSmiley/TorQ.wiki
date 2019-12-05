@@ -9,8 +9,6 @@ Install curl :
 
 ```sudo apt install curl```
 
-Download kdb+ [here](https://kx.com/download) and install kdb+ - instructions [here.](https://code.kx.com/v2/learn/install/linux/)
-
 Install git: 
 
 ```sudo apt install git```
@@ -20,15 +18,27 @@ Install rlwrap:
 ```sudo apt install rlwrap```
 
 Install netstat:
+
 ```sudo apt install net-tools```
+
+Download kdb+ [here](https://kx.com/download) and install kdb+ - instructions [here.](https://code.kx.com/v2/learn/install/linux/)
 
 In .profile file add the following line:
 
 ```export PATH=$PATH:"~/q/l32/q"```
 
+Source .profile file:
+
+```source .profile```
+
 In /etc/environment add the append the following to the end of the PATH (changing USERNAME to host username):
 
 ```:/home/USERNAME/q/l32/```
+
+Source the file
+
+```source /etc/environment```
+
 ### Installing qcon to access processes
 
 The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
@@ -36,10 +46,6 @@ The Kx repo can be found [here.](https://github.com/KxSystems/kdb)
 Clone the repo in your home directory:
 
 ```git clone https://github.com/KxSystems/kdb.git```
-
-To download the required package:
-
-```alias qcon='rlwrap -r ~/kdb/l32/qcon'```
 
 Make sure qcon is an executable (run the following command in the kdb/l32 directory):
 
@@ -50,6 +56,7 @@ In the .bashrc file of the home directory add the following line:
 ``` alias qcon='QHOME=~/q rlwrap -r ~/kdb/l32/qcon'```
 
 Then source the .bashrc:
+
 ```source .bashrc```
 
 You can now access the processes using qcon:
@@ -71,7 +78,7 @@ If you are using TorQ-FSP you will need to git clone it:
 
 Then run the following line:
 
-``` cp -r ../TorQ-Finance-Starter-Pack/* TorQ/```
+``` cp -r ./TorQ-Finance-Starter-Pack/* TorQ/```
 
 In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired port number (6000 is the default port):
 
@@ -98,28 +105,13 @@ After several minutes the Datadog agent installation will be complete.
 ### Setting up DataDog
 To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
 
-Go to the TorQ home directory and run:
+Go to the datadog directory in TorQ and run the setupdatadog.sh file:
 
-```source setenv.sh```
-
-
-Move to the datadog directory in TorQ and run the createyamlfiles.sh file:
-
-```bash createyamlfiles.sh```
-
-A crontab must be set up to run the datachecks.q file at regular intervals (default is every five minutes). 
-
-You need to create a crontab on the VM by opening crontab and choosing your editor:
-
-```crontab -e```
-
-Then go to the in datadog directory and the createcrontab.sh file in the datadog folder can be run to create the crontab:
-
-```bash createcrontab.sh```
+```bash setupdatadog.sh```
 
 Ensure the crontab is correctly set up by comparing it to the example crontab below:
 
-``` */5 * * * * cd /home/username/torq/; . /home/username/torq/datadog/runchecks.sh```
+``` * * * * * cd /home/username/torq/; . /home/username/torq/datadog/runchecks.sh```
 
 ### Running Datadog with TorQ
 
@@ -131,7 +123,7 @@ To start the stack in TorQ home directory:
 
 ```./torq.sh start all```
 
-To restart the datadog agent with the TorQ stack running:
+Restart the datadog agent with the TorQ stack running:
 
 ```sudo service datadog-agent restart```
 
@@ -167,7 +159,7 @@ If there are any issues in a process running the following line allows you to en
 
 ### Adding monitors and a dashboard
 
-#### For all monitors 
+#### Adding custom monitors
 For all the monitors:
 
 Select "Monitors" on the menu panel on the homepage of the Datadog account and select "New Monitor". Select "Metric" from the next page.
