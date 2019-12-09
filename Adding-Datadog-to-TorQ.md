@@ -159,6 +159,30 @@ If there are any issues in a process running the following line allows you to en
 
 ### Adding monitors and a dashboard
 
+#### Importing the example dashboard
+
+Select "Dashboards" on the datadog panel, select "New Dashboard" and then select "New Screenboard". Select the settings icon and "Import dashboard JSON...".
+
+In the terminal open the datadog folder and run the following command:
+
+```cat Example_TorQ_Monitoring_Dashboard.json```
+
+Copy the output (ensure only the output is copied) and paste it using Ctrl + V into the "Import dashboard JSON" window.
+
+You will be prompted whether you want to replace whatever is on the screenboard - select "Yes, Replace". This will load the basic dashboard.
+
+#### Importing default monitors
+
+Select "Monitors" on the datadog panels, select "New Monitor" and select "Import". 
+
+In the terminal open the monitors folder found within the datadog folder. The monitors are separated into their functions - ProcessUp (simple checks to show if process is up or down), SystemChecks (datadog agent check, disk space checks etc.) and TorQSpecific checks (Tickperplant log message count is increasing, date in the RDB is correct etc.).
+
+Run the cat command to print the contents of the file to the terminal.
+
+Copy and paste the JSON formatted text into the "import monitor" box to import the monitor and select "Save".
+
+The monitor will now appear in the "Monitors - Manage Monitors" page. This can also now be added to your dashboard.
+
 #### Adding custom monitors
 For all the monitors:
 
