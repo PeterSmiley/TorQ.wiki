@@ -63,6 +63,20 @@ You can now access the processes using qcon:
 
 qcon :\<portnumber\>:\<username\>:\<password\>
 
+### Sign up for datadog and install the datadog agent
+
+Sign up to datadog [here.](https://www.datadoghq.com/)
+
+Create your login details and select "next".
+
+Supply Datadog with additional information, if necessary, and select "next".
+
+Choose your operating system to get installation information for the datadog agent.
+
+Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
+    
+After several minutes the Datadog agent installation will be complete.
+
 ## Installation of TorQ
 To set up TorQ on your Virtual Machine visit the TorQ repository at the AquaQAnalytics GitHub [here.](https://github.com/AquaQAnalytics/)
 
@@ -80,44 +94,26 @@ Then run the following line:
 
 ``` cp -r ./TorQ-Finance-Starter-Pack/* TorQ/```
 
-In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired port number (6000 is the default port):
+In the TorQ directory you will need to choose the base port for your processes in the setenv.sh file. Open the setenv.sh file and edit the following line to contain your desired KDBBASEPORT (6000 is default) and DOGSTATSD_PORT(8125 is default):
 
-```export KDBBASEPORT=4000```
+```export KDBBASEPORT=6000```
+
+```export DOGSTATSD_PORT=8125 ```
 
 Set the environment by running the following line in the TorQ home directory:
 
 ```source setenv.sh```
 
-### Sign up for datadog and install the datadog agent
-
-Sign up to datadog [here.](https://www.datadoghq.com/)
-
-Create your login details and select "next".
-
-Supply Datadog with additional information, if necessary, and select "next".
-
-Choose your operating system to get installation information for the datadog agent.
-
-Copy and paste the "easy one-step install" line into the terminal. This will install the datadog agent on Linux.
-    
-After several minutes the Datadog agent installation will be complete.
-
 ### Setting up DataDog
-To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be monitored and a "0" for processes which will not require monitoring.
+To choose which processes will be monitored by Datadog the process.csv file should be edited. The last column of the file should contain a "1" for each process to be added to the process.yaml and a "0" for processes which will not be added. If this file doesn't contain the monitor column then all process will be added to the process.yaml file.
 
 Go to the datadog directory in TorQ and run the setupdatadog.sh file:
 
 ```bash setupdatadog.sh```
 
-Ensure the crontab is correctly set up by comparing it to the example crontab below:
-
-``` * * * * * cd /home/username/torq/; . /home/username/torq/datadog/runchecks.sh```
+If you are happy to added a crontab to schedule checks respond to the prompt with y. If not press n and schedule the checks yourself.
 
 ### Running Datadog with TorQ
-
-Source environment variables:
-
-```source /etc/environment```
 
 To start the stack in TorQ home directory:
 
@@ -131,7 +127,7 @@ Note: If the service wrapper is not available on your system, use:
 
 ```sudo systemctl restart datadog-agent```
 
-Additionally:
+Additional commands:
 To check the status of the agent:
 
 ```sudo service datadog-agent status```
