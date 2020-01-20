@@ -1,5 +1,4 @@
 This Jupyter Notebook set-up is intended for use with a linux system. 
-It is recommended to follow these steps for installation.
 
 ***
 ## Installing a Virtual Machine   
@@ -12,18 +11,35 @@ It is recommended to follow these steps for installation.
 ## Installing Ubuntu on Virtual Machine   
    Follow the installation instructions for Ubuntu [here.](https://theholmesoffice.com/installing-ubuntu-in-vmware-player-on-windows/)
 
-## Setting up Jupyter Notebooks with Python3 on Ubuntu   
-   Follow the instructions for installing Jupyter notebook with Python3 [here.](https://www.digitalocean.com/community/tutorials/how-to-set-up-jupyter-notebook-with-python-3-on-ubuntu-18-04)
-
+## Setting up Jupyter Notebooks with Python3 on Ubuntu     
+   * Install Python3 
+   For versions of Ubuntu 17.10 and above, Python3.6 is installed by default.    
+   For other operating systems, follow installation steps for Python3 [here.](https://realpython.com/installing-python/)   
+   
+   * Install appropriate Python package installer    
+   #edit# pipenv?pip3? is recommended for Python package installation.###
+   
+   * Install Jupyter   
+   The following is one of the many ways to install jupyter, so feel free to install it your own way. 
+  
+      `$ python3 -m pip install jupyter`     
+      Add path to the `~/.bashrc` file to be able to run jupyter notebook from anywhere in terminal    
+  
+      `export PATH=$PATH:~/.local/bin`   
+      Check jupyter notebook works    
+    
+      `$jupyter notebook`   
+      This should open a web browser showing the Notebook Dashboard.    
+      Close the page and proceed with the set-up.
 ***
-## Installing TorQ and TorQ finance Started Pack (FSP) on Linux terminal
+## Installing TorQ and TorQ finance Started Pack (FSP) on Linux terminal   
 * Create new directory and go into the new directory
 
    `$ mkdir new_directory`   
    `$ cd new_directory`   
    
 * Git clone links for TorQ and TorQ FSP from github   
- 
+   This step requires `git` to be installed.  
    `$ git clone https://github.com/AquaQAnalytics/TorQ.git`   
    `$ git clone https://github.com/AquaQAnalytics/TorQ-Finance-Starter-Pack.git`   
    
@@ -32,12 +48,12 @@ It is recommended to follow these steps for installation.
    `$ mkdir deploy`   
    `$ cd deploy`   
 
-* Within Deploy folder - copy TorQ pack into deploy, then copy everything not already in TorQ from FSP
+* Within the Deploy folder, copy TorQ into deploy and then copy everything not already in TorQ from FSP
 
    `$ cp -r ../TorQ/* ./`   
    `$ cp -r ../TorQ-Finance-Starter-Pack/* ./`   
 
-* Change port number in setenv.sh
+* Change port number in setenv.sh within the deploy folder
 
    - Edit KDBBASEPORT number with appropriate text editor   
    - In the line `export KDBBASEPORT=6000`, change `6000` to a different number 
@@ -49,33 +65,36 @@ It is recommended to follow these steps for installation.
    May show:Command 'curl' not found, follow the instructions to install curl   
 ***
 ## Install q   
-   - Download and save appropriate q package from kx downloads from [here.](https://kx.com/connect-with-us/download/)   
+* Download and save appropriate q package from kx downloads from [here.](https://kx.com/connect-with-us/download/)   
    A pop up will appear for opening the appropriate zip file, open the file and extract it's contents into Downloads.  
-   - Copy q into home from downloads, if it's not already extracted there
+* Copy q into home from downloads, if it's not already extracted there   
    `$cp - r q /home/$USER`      
-   - In home directory, get appropriate library for the download    
-   - Check linux version (can do this anywhere within linux terminal)   
+* In home directory, get appropriate library for the download   
+   - Check linux version (can do this anywhere within linux terminal)     
    `$uname -m` (this gives options depending on results)   
-   I.e for 32-bit download, get the 32-bit library
+   I.e for 32-bit download, get the 32-bit library   
     `$ sudo apt-get install libc6-i386`   
    For more information on installing q check out [Installing kdb+.](https://code.kx.com/v2/learn/)
-   - Check if q runs within the home directory (`$cd ~`)   
+* Check if q runs within the home directory (`$cd ~`)   
    `$ q/l32/q`   
-     
-   -Test that q is working   
-   ```q)til 6```  
-   ```0 1 2 3 4 5 ```   
-   - Set alias for q (rlwrap must be installed for this step)   
-      - edit the .bashrc file in your home directory   
-      - Add following line to bottom of file: `alias q='QHOME=~/q rlwrap -r ~/q/l32/q'`   
-      - Save file and close text editor   
-   - In home directory   					
+   - Test that q is working   
+   `q)til 6`    
+    `0 1 2 3 4 5`   
+   `q)\\`  
+ 
+* Set alias for q (rlwrap must be installed for this step)   
+   - edit the .bashrc file in your home directory   
+   - Add following line to bottom of file:   
+   `alias q='QHOME=~/q rlwrap -r ~/q/l32/q'`   
+   - Save file and close text editor   
+* Source .bashrc   
    `$ source .bashrc`   
-   May show ```bash:need:not found / bash:alias:to:not found/bash:alias:enable:not found```, but you should be able to type q anywhere in the linux terminal and a q session will open up
+   May show ```bash:need:not found / bash:alias:to:not found/bash:alias:enable:not found```, but you should be able to type q anywhere in the linux terminal and a q session will open up.
+May also show `Command 'rlwrap' not found`, follow the instructions to install rlwrap
 ***
 ## Install modules for Jupyter Notebook  
-  As there are a number of ways for installing python modules, there is a `jnbrequirements.txt` file provided which details the required modules for this notebook to run. 
-It is recommended to run the following   
+  As there are a number of ways for installing python modules, there is a `jnbrequirements.txt` file provided which details the required modules for this notebook to run.   
+   It is recommended to run the following   
    `pip3 install -r jnbrequirements.txt --user` 
 ***
 ## User Credentials   
